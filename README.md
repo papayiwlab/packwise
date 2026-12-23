@@ -1,59 +1,32 @@
 # Packwise
 
-[ภาษาไทย](README.th.md)
+[English](README.md) | [ภาษาไทย](README.th.md)
 
-Packwise is a mobile-first packing-list prototype for travel planning. Enter a destination, travel dates, and activities, then the app builds a grouped checklist from built-in weather sample data and activity rules. It is designed as a PWA handoff and runs as a self-contained Design Component in the browser.
+Turn a trip into a packing list that explains itself.
 
-> Internal idea key: PackListSmart. The product name used in the UI and repository is Packwise.
+**[Try it in your browser](https://papayiwlab.github.io/apps/packwise/)**
 
-## What Works
+<img src="screenshots/desktop.png" alt="Packwise on a computer" width="70%"> <img src="screenshots/phone.png" alt="Packwise on a phone" width="21%">
 
-- Three-step onboarding for the packing workflow.
-- Mock login and registration with local state persistence.
-- Dashboard with next-trip progress, saved trips, templates, and empty state.
-- Trip creation flow for destination, dates, activities, and checklist preview.
-- Checklist grouped by documents, clothing, weather gear, toiletries, electronics, activities, and custom additions.
-- Item check-off, custom item entry, trip editing, and reusable template saving.
-- Thai and English UI toggle.
-- Celsius and Fahrenheit setting.
-- Mock pre-trip reminder toggle and test notification toast.
-- Empty state and 404 style error state.
+## What it does
 
-## Weather Logic
+- Set dates, climate, travellers, activities and laundry
+- Get quantities with the reason for each one
+- Watch the suitcase fill against your baggage limit
+- Add your own items, tick them off and print the list
+- Keep several trips
 
-This prototype does not call a live weather API. `Packwise.dc.html` includes a local destination dataset for Chiang Mai, Phuket, Tokyo, Bangkok, Pai, Koh Samui, Osaka, plus a mild fallback for other destinations. The generator adjusts the checklist for cold weather, cool weather, heat, rain chance, international trips, and activities such as beach, hiking, city, business, camping, and food trips.
+## Run it
 
-## Screenshots
+Download the repository and open `index.html` in a browser. There is nothing to install or build. Fonts load from Google Fonts; the app also works without them.
 
-![Packwise design overview](screenshots/packwise-design-overview.png)
+## Good to know
 
-| App screen | Alternate direction |
-| --- | --- |
-| ![Packwise onboarding](screenshots/packwise-onboarding.png) | ![Packwise sunset overview](screenshots/packwise-design-overview-sunset.png) |
+- Weights are typical estimates. You choose the climate; the app does not look up a forecast.
+- Data stays in your browser, under the localStorage key `packwise.v1`. Nothing is sent anywhere.
+- The interface is in English.
+- This version was made with Claude Opus 5.6 in December 2026. The earlier prototype is still available as release [v0.1.0](https://github.com/papayiwlab/packwise/releases/tag/v0.1.0).
 
-## Files
+## License
 
-- `Packwise.dc.html` contains the working prototype, UI, local data, and app logic.
-- `Packwise Overview.dc.html` shows the multi-screen design overview.
-- `support.js` is the Design Component runtime.
-- `screenshots/` contains app-prefixed screenshots for documentation.
-
-## Run Locally
-
-Open `Packwise.dc.html` in a modern browser. No build step is required.
-
-The prototype stores trips, templates, language, temperature unit, reminder preference, and mock user details in `localStorage`.
-
-## Handoff Notes
-
-- Replace the local `DEST` lookup with a real forecast service before production use.
-- Replace mock auth with a real account store.
-- Add a web app manifest and service worker for installability and real reminders.
-- Keep the current checklist generator rules as a starting point for the production packing engine.
-
-## Limitations
-
-- Weather data is local sample data, not a live forecast.
-- Authentication and notifications are mocked.
-- Reminder scheduling and push delivery are not implemented.
-- The layout is tuned for a 390px mobile frame, with responsive scaling for wider screens.
+MIT. See [LICENSE](LICENSE).
